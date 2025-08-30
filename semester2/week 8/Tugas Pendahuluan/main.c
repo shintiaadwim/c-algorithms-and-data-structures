@@ -1,0 +1,120 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX 5
+
+typedef char itemType;
+typedef struct {
+    itemType data[MAX];
+    int count, front, rear;
+} queue;
+
+void inisialisasi(queue *);
+void enqueue(itemType, queue *);
+itemType dequeue(queue *);
+itemType dequeueMiddle(queue *);
+int isFull(queue *);
+int isEmpty(queue *);
+void tampil(queue *s);
+void menuQueue();
+
+int main() {
+    menuQueue();
+    return 0;
+}
+
+void menuQueue() {
+    int pil, car;
+
+    queue antrian;
+    inisialisasi(&antrian);
+    do {
+        puts("\n== MENU QUEUE USING ARRAY ==");
+        puts("1. Mobil Masuk");
+        puts("2. Mobil Keluar (Paling depan)");
+        puts("3. Mobil Keluar (Tengah)");
+        puts("4. Tampilkan isi Parkiran");
+        puts("5. Exit");
+
+        printf("Masukkan Pilihan Anda : ");
+        scanf("%d", &pil);
+
+        switch (pil) {
+        case 1:
+            printf("Masukkan data anda: ");
+            scanf(" %d", &car);
+            enqueue(car);
+            break;
+        case 2:
+            dequeue();
+            break;
+        case 3:
+            printf("Nomor mobil yang keluar (tengah): ");
+            scanf(" %d", &car);
+            dequeueMiddle(car);
+            break;
+        case 4:
+            tampil(&antrian);
+            break;
+        case 5:
+            printf("Program keluar...\n");
+            break;
+        default:
+            printf("Pilihan salah\n");
+        }
+    } while (pil != 5);
+}
+
+void tampil(queue *q) {
+    if (isEmpty(q)) {
+        printf("Queue kosong\n");
+    } else {
+        printf("Isi queue saat ini adalah: ");
+        int i = q->front;
+        int j = 0;
+        while (j < q->count) {
+            printf(" %c ", q->data[i]);
+            i = (i + 1) % MAX;
+            j++;
+        }
+        printf("\n");
+    }
+}
+
+void inisialisasi(queue *q) {
+    q->count = 0;
+    q->front = 0;
+    q->rear = 0;
+}
+
+void enqueue(itemType item, queue *q) {
+    if (isFull(q)) {
+        puts("Queue penuh...");
+        exit(0);
+    } else {
+        q->data[q->rear] = item;
+        q->rear =(q->rear+1) % MAX;
+        q->count++;
+    }
+}
+
+itemType dequeue(queue *q) {
+    itemType temp;
+    if (isEmpty(q)) {
+        puts("Queue kosong...");
+        temp = ' ';
+    } 
+    else {
+        temp = q->data[q->front];
+        q->front = (q->front+1) % MAX;
+        q->count--;
+    }
+    return temp;
+}
+
+int isFull(queue *q) {
+    return (q->count == MAX ? 1 : 0);
+}
+
+int isEmpty(queue *q) {
+    return (q->count == 0 ? 1 : 0);
+}
